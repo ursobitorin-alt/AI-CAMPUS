@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track My Tickets | College Issue Reporting Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="track">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/home">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <span>College Issue Portal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/home">Home</a>
+        <a class="nav-link" href="/report">Report Issue</a>
+        <a class="nav-link" href="/solutions">Possible Solutions</a>
+        <a class="nav-link active" href="/track">Track Ticket</a>
+      </nav>
+      <div class="nav-user">
+        <span id="navUserName" class="user-name">Loading...</span>
+        <span id="navRoleBadge" class="role-badge">Role</span>
+        <button id="logoutBtn" type="button" class="btn btn-ghost-light">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Track My Ordinary Tickets</h1>
+      <p>View status updates, assigned technicians, complete status history, and resolution notes for tickets you submitted.</p>
+    </div>
+
+    <div id="trackFeedback" class="hidden"></div>
+
+    <div class="toolbar">
+      <input id="trackSearch" type="search" placeholder="Search your ticket ID, title, or location..." aria-label="Search my tickets" />
+      <select id="trackCategory" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+        <option value="Network">Network</option>
+        <option value="Equipment">Equipment</option>
+        <option value="Facility">Facility</option>
+      </select>
+      <select id="trackStatus" aria-label="Filter by status">
+        <option value="">All Statuses</option>
+        <option value="Open">Open</option>
+        <option value="Assigned">Assigned</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <button id="trackRefreshBtn" type="button" class="btn btn-secondary toolbar-btn">Refresh</button>
+    </div>
+
+    <section id="trackList" class="ticket-card-list" aria-live="polite"></section>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

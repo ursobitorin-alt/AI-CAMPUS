@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safeguarding Case Management | College Issue Reporting Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="safeguarding">
+  <header class="topbar topbar-safeguarding">
+    <div class="topbar-inner">
+      <a class="brand" href="/safeguarding">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <span>Safeguarding Officer Console</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link active" href="/safeguarding">Confidential Cases</a>
+      </nav>
+      <div class="nav-user">
+        <span id="navUserName" class="user-name">Loading...</span>
+        <span id="navRoleBadge" class="role-badge">Safeguarding Officer</span>
+        <button id="logoutBtn" type="button" class="btn btn-ghost-light">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1 style="color:var(--safeguard-dark)">Confidential VAWG &amp; VAB Case Management</h1>
+      <p>Access is strictly restricted to Authorised Safeguarding Officers. Every list view, case inspection, and case update is immutably audited.</p>
+    </div>
+
+    <div id="sgFeedback" class="hidden"></div>
+
+    <div class="toolbar">
+      <input id="sgSearch" type="search" placeholder="Search case code, summary, or location..." aria-label="Search confidential cases" />
+      <select id="sgTypeFilter" aria-label="Filter by case type">
+        <option value="">All Types (VAWG &amp; VAB)</option>
+        <option value="VAWG">VAWG</option>
+        <option value="VAB">VAB</option>
+      </select>
+      <select id="sgStatusFilter" aria-label="Filter by case status">
+        <option value="">All Statuses</option>
+        <option value="Submitted">Submitted</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Action Taken">Action Taken</option>
+        <option value="Closed">Closed</option>
+      </select>
+      <button id="sgRefreshBtn" type="button" class="btn btn-secondary toolbar-btn">Refresh</button>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:2rem">
+      <table>
+        <thead>
+          <tr>
+            <th>Case Code</th>
+            <th>Category</th>
+            <th>Reporter</th>
+            <th>Status</th>
+            <th>Submitted (Local)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="sgCasesBody"></tbody>
+      </table>
+    </div>
+
+    <h2 class="section-heading" style="color:var(--safeguard-dark)">Immutable Safeguarding Access Audit Log</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Officer</th>
+            <th>Action</th>
+            <th>Case Code</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="sgAuditBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Safeguarding Case Review Modal -->
+  <div id="sgModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sgModalCode">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="sgModalCode" style="color:var(--safeguard-dark)">SFG-VAWG-0001</h2>
+          <div style="font-size:0.85rem;color:var(--text-muted);margin-top:0.2rem">
+            Reporter: <strong id="sgModalReporter"></strong>
+          </div>
+        </div>
+        <button id="sgModalClose" type="button" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+
+      <div id="sgModalFeedback" class="hidden"></div>
+
+      <div class="form-grid" style="margin-bottom:1rem">
+        <div>
+          <strong style="font-size:0.85rem">Location:</strong> <span id="sgModalLocation"></span><br />
+          <strong style="font-size:0.85rem">Approximate Time:</strong> <span id="sgModalTime"></span>
+        </div>
+        <div>
+          <strong style="font-size:0.85rem">Incident Summary:</strong>
+          <p id="sgModalSummary" style="margin:0.3rem 0 0;background:var(--surface-alt);padding:0.75rem;border-radius:8px;border:1px solid var(--border)"></p>
+        </div>
+        <div>
+          <strong style="font-size:0.85rem">Immediate Safety Note:</strong>
+          <p id="sgModalSafety" style="margin:0.25rem 0 0;font-size:0.9rem;color:var(--text-muted)"></p>
+        </div>
+      </div>
+
+      <div class="card" style="background:var(--safeguard-bg);border-color:var(--safeguard-border)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="sgModalStatus">Case Review Status</label>
+            <select id="sgModalStatus">
+              <option value="Submitted">Submitted</option>
+              <option value="Under Review">Under Review</option>
+              <option value="Action Taken">Action Taken</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sgModalNotes">Confidential Officer Notes</label>
+            <textarea id="sgModalNotes" placeholder="Record safeguarding actions, referrals, or follow-up notes..."></textarea>
+          </div>
+          <div>
+            <button id="sgSaveBtn" type="button" class="btn btn-safeguard">Save Case Update</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

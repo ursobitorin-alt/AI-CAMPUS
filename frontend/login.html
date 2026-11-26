@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | College Issue Reporting Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="login">
+  <main class="login-shell">
+    <div class="login-grid">
+      <section class="card" aria-labelledby="loginHeading">
+        <div style="display:flex;align-items:center;gap:0.7rem;margin-bottom:1rem">
+          <div style="width:42px;height:42px;border-radius:10px;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="loginHeading" style="margin:0;font-size:1.35rem;color:var(--navy)">College Issue Reporting Portal</h1>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-muted)">Authenticated Campus Support &amp; Safeguarding Gateway</p>
+          </div>
+        </div>
+
+        <div id="loginFeedback" class="hidden"></div>
+
+        <form id="loginForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="email">College Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="username" placeholder="name@college.edu" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          </div>
+          <button id="loginSubmitBtn" type="submit" class="btn btn-primary">
+            Sign In to Portal
+          </button>
+        </form>
+
+        <p style="margin:1.1rem 0 0;font-size:0.83rem;color:var(--text-muted)">
+          All routes require an authenticated server-side session. Your role determines which workspace is accessible.
+        </p>
+      </section>
+
+      <aside class="card" aria-labelledby="demoAccountsHeading">
+        <h2 id="demoAccountsHeading" style="margin:0 0 0.35rem;font-size:1.1rem;color:var(--navy)">
+          Demo Accounts for Testing (Non-Production)
+        </h2>
+        <p style="margin:0;font-size:0.86rem;color:var(--text-muted)">
+          Select any test account below to fill credentials, then click <strong>Sign In to Portal</strong>. Passwords are verified against bcrypt hashes in SQLite.
+        </p>
+
+        <div class="demo-list">
+          <div class="demo-item">
+            <div class="demo-item-info">
+              <strong>Student (Maya Patel)</strong>
+              <span><code>student.demo@college.edu</code></span><br />
+              <span>Password: <code>StudentDemo!2026</code></span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-email="student.demo@college.edu" data-demo-password="StudentDemo!2026">
+              Fill
+            </button>
+          </div>
+
+          <div class="demo-item">
+            <div class="demo-item-info">
+              <strong>Teacher (Dr. Liam O'Connor)</strong>
+              <span><code>teacher.demo@college.edu</code></span><br />
+              <span>Password: <code>TeacherDemo!2026</code></span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-email="teacher.demo@college.edu" data-demo-password="TeacherDemo!2026">
+              Fill
+            </button>
+          </div>
+
+          <div class="demo-item">
+            <div class="demo-item-info">
+              <strong>Campus Admin (Jordan Reyes)</strong>
+              <span><code>admin.demo@college.edu</code></span><br />
+              <span>Password: <code>AdminDemo!2026</code></span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-email="admin.demo@college.edu" data-demo-password="AdminDemo!2026">
+              Fill
+            </button>
+          </div>
+
+          <div class="demo-item" style="border-color:var(--safeguard-border);background:var(--safeguard-bg)">
+            <div class="demo-item-info">
+              <strong style="color:var(--safeguard-dark)">Authorised Safeguarding Officer (Elena Vance)</strong>
+              <span><code>safeguarding.demo@college.edu</code></span><br />
+              <span>Password: <code>SafeguardDemo!2026</code></span>
+            </div>
+            <button type="button" class="btn btn-safeguard btn-sm" data-demo-email="safeguarding.demo@college.edu" data-demo-password="SafeguardDemo!2026">
+              Fill
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confidential VAWG Report | College Issue Reporting Portal</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="report-vawg">
+  <header class="topbar topbar-safeguarding">
+    <div class="topbar-inner">
+      <a class="brand" href="/home">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        <span>Confidential Safeguarding Channel</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="/home">Home</a>
+        <a class="nav-link" href="/report">Ordinary Issue</a>
+        <a class="nav-link" href="/track">Track Ticket</a>
+      </nav>
+      <div class="nav-user">
+        <span id="navUserName" class="user-name">Loading...</span>
+        <span id="navRoleBadge" class="role-badge">Role</span>
+        <button id="logoutBtn" type="button" class="btn btn-ghost-light">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-narrow">
+    <div class="page-header">
+      <h1 style="color:var(--safeguard-dark)">Confidential Report: Violence Against Women and Girls (VAWG)</h1>
+      <p>Isolated safeguarding reporting channel reviewed exclusively by Authorised Safeguarding Officers.</p>
+    </div>
+
+    <div class="alert alert-danger" role="alert">
+      <strong>Emergency &amp; Immediate Danger Notice</strong>
+      <span>This portal is NOT an emergency service. If you or someone else is in immediate danger, contact local emergency services or Campus Security / the College Safeguarding Authority immediately.</span>
+    </div>
+
+    <div class="alert alert-safeguard" role="note">
+      <strong>Honest Privacy &amp; Data Disclosure</strong>
+      <span>This system stores your incident details in a separate confidential database table accessible <strong>only</strong> to Authorised Safeguarding Officers (and never to IT/Facility Admins or ordinary ticket views). Because authentication is required to access the portal, your active session and submission timestamp are processed by the web server for security and rate protection. If you enable the identity omission option below, your name and user ID will not be linked to the saved case record.</span>
+    </div>
+
+    <div id="confidentialFeedback" class="hidden"></div>
+
+    <section class="card" style="border-color:var(--safeguard-border)">
+      <form id="confidentialForm" class="form-grid">
+        <div class="checkbox-card">
+          <input id="omitIdentity" type="checkbox" />
+          <div>
+            <label for="omitIdentity" style="font-weight:700;color:var(--safeguard-dark);cursor:pointer">
+              Omit my name/user ID from the saved case record
+            </label>
+            <div class="hint" style="margin-top:0.2rem">
+              When checked, the saved case record stores no reporter link (<code>reporter_user_id = NULL</code>), so Safeguarding Officers cannot see who submitted it. Note that your active login session is still verified at submission time for portal authentication, and omitting your user ID means officers cannot contact you via the portal unless you include safe contact details in the summary.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="incidentLocation">Incident Location (Optional)</label>
+            <input id="incidentLocation" type="text" maxlength="200" placeholder="Building, campus area, or off-campus" />
+          </div>
+          <div class="field">
+            <label for="incidentDatetime">Approximate Date &amp; Time (Optional)</label>
+            <input id="incidentDatetime" type="text" maxlength="150" placeholder="e.g., Nov 25 around 4:30 PM" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="incidentSummary">Incident Summary</label>
+          <textarea id="incidentSummary" minlength="15" maxlength="4000" placeholder="Share what happened in as much detail as you feel comfortable providing..." required></textarea>
+          <span class="hint">15–4000 characters.</span>
+        </div>
+
+        <div class="field">
+          <label for="immediateSafetyNote">Immediate Safety Needs or Support Requested (Optional)</label>
+          <textarea id="immediateSafetyNote" maxlength="1000" style="min-height:85px" placeholder="Optional note on immediate support, escort, counselling, or preferred safe contact method"></textarea>
+        </div>
+
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+          <button id="confidentialSubmitBtn" type="submit" class="btn btn-safeguard">Submit Confidential VAWG Report</button>
+          <a href="/home" class="btn btn-secondary">Return to Home</a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>
